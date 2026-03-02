@@ -1,0 +1,16 @@
+version: "3.3"
+
+services:
+  bsu_nginx:
+    image: nginx:1.13-alpine
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ../nginx/conf.prod:/etc/nginx/conf.d
+      - ../../back_static:/opt/services/bsu_backend/back_static
+      - ../../back_media:/opt/services/bsu_backend/back_media
+      - ../../../bsu_frontend/dist:/opt/services/bsu_frontend/dist
+      - /etc/letsencrypt:/etc/letsencrypt
+    networks:
+      - nginx_network

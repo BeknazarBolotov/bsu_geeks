@@ -1,0 +1,9 @@
+include: 
+  - project: 'template/ci-cd'
+    ref: 'main'
+    file: '.gitlab-ci.yml'
+
+variables:
+  PROJECT_NAME: "bsu"
+  DIR_NAME: "bsu"
+  DIRECTION: "backend"

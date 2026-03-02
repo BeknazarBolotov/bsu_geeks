@@ -1,0 +1,46 @@
+services:
+  bsu_backend:
+    container_name: bsu_backend
+    build:
+      context: ../../
+      dockerfile: devops/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ../../back_static:/opt/services/bsu/bsu_backend/back_static
+      - ../../back_media:/opt/services/bsu/bsu_backend/back_media
+      - ../../apps:/opt/services/bsu/bsu_backend/apps
+      - ../../distributions:/opt/services/bsu/bsu_backend/devops/distributions
+    env_file:
+      - ../../.env
+    ports:
+      - "8011:8000"
+    command: "sh -c /opt/services/bsu/bsu_backend/devops/entrypoints/backend_start.sh"
+    networks:
+      # - main_network
+      # - nginx_network
+      - main-server_main-database
+      - main-server_nginx-global-network
+
+  # db:
+  #   image: postgres:15-alpine
+  #   container_name: slivki_db
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ../../storage:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - main_network
+  #   env_file:
+  #     - ../../.env
+
+networks:
+  main-server_main-database:
+    external: true
+  main-server_nginx-global-network:
+    external: true
+
+  # main_network:
+  #   driver: bridge
+  # nginx_network:
+  #   driver: bridge
